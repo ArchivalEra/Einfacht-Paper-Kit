@@ -9,6 +9,7 @@ import html
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -80,12 +81,29 @@ def extract_html_text(path: Path) -> str:
     return normalize_text(content)
 
 
+def _extract_pdf_pymupdf(path: Path) -> tuple[str | None, str | None]:
+    try:
+        import pymupdf
+    except ImportError:
+        return None, "missing pdftotext binary and pymupdf is not installed"
+    try:
+        with pymupdf.open(str(path)) as doc:
+            raw = "\n".join(page.get_text("text") for page in doc)
+    except Exception as exc:
+        return None, f"pymupdf failed: {exc}"
+    norm = normalize_text(raw)
+    if not norm:
+        return None, "pymupdf returned empty text (scanned or unreadable PDF)"
+    return norm, None
+
+
 def extract_pdf_text(path: Path) -> tuple[str | None, str | None]:
-    """Run /usr/bin/pdftotext and return (normalized_text, error_or_None)."""
-    if not os.path.isfile(PDFTOTEXT_BIN):
-        return None, f"missing pdftotext binary: {PDFTOTEXT_BIN}"
+    """Extract normalized PDF text via pdftotext (if available) or PyMuPDF fallback."""
+    pdftotext_bin = PDFTOTEXT_BIN if os.path.isfile(PDFTOTEXT_BIN) else shutil.which("pdftotext")
+    if not pdftotext_bin:
+        return _extract_pdf_pymupdf(path)
     proc = subprocess.run(
-        [PDFTOTEXT_BIN, str(path), "-"],
+        [pdftotext_bin, str(path), "-"],
         capture_output=True,
         text=True,
         encoding="utf-8",
