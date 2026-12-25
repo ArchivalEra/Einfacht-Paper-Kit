@@ -1,8 +1,9 @@
 # Einfacht-Paper-Kit
 
+[![CI](https://github.com/ArchivalEra/Einfacht-Paper-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/ArchivalEra/Einfacht-Paper-Kit/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
-[![Powered by Einfacht](https://img.shields.io/badge/Powered%20by-Einfacht-MPL--2.0-2ea44f.svg)](https://github.com/ArchivalEra/Einfacht)
-[![No Claude](https://img.shields.io/badge/No-Claude-d73a4a.svg)](#stance)
+[![Powered by Einfacht](https://img.shields.io/badge/Powered%20by-Einfacht%20(MPL--2.0)-2ea44f.svg)](https://github.com/ArchivalEra/Einfacht)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
 English | [中文](README.zh.md)
 
@@ -61,4 +62,4 @@ Install upstream [Einfacht](https://github.com/ArchivalEra/Einfacht) (`zreflect/
 
 ## Stance
 
-The **No Claude** badge states the author's personal stance only. The legal license governing the framework code is the unmodified GNU AGPL-3.0-or-later text in [LICENSE](LICENSE).
+The [`declauded`](https://github.com/delip/declauded) badge states the author's personal stance only. The legal license governing the framework code is the unmodified GNU AGPL-3.0-or-later text in [LICENSE](LICENSE).

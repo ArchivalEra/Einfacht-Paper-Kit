@@ -1,8 +1,9 @@
 # Einfacht-Paper-Kit
 
+[![CI](https://github.com/ArchivalEra/Einfacht-Paper-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/ArchivalEra/Einfacht-Paper-Kit/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
-[![Powered by Einfacht](https://img.shields.io/badge/Powered%20by-Einfacht-MPL--2.0-2ea44f.svg)](https://github.com/ArchivalEra/Einfacht)
-[![No Claude](https://img.shields.io/badge/No-Claude-d73a4a.svg)](#立场)
+[![Powered by Einfacht](https://img.shields.io/badge/Powered%20by-Einfacht%20(MPL--2.0)-2ea44f.svg)](https://github.com/ArchivalEra/Einfacht)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
 [English](README.md) | 中文
 
@@ -61,4 +62,4 @@ python3 examples/minimal_paper/demo_rot.py --zreflect /path/to/Einfacht/zreflect
 
 ## 立场
 
-**No Claude** 徽标仅表达作者个人立场；约束框架代码的法律许可以 [LICENSE](LICENSE) 中的原版 GNU AGPL-3.0-or-later 文本为准。
+[`declauded`](https://github.com/delip/declauded) 徽标仅表达作者个人立场；约束框架代码的法律许可以 [LICENSE](LICENSE) 中的原版 GNU AGPL-3.0-or-later 文本为准。
