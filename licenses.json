@@ -6,7 +6,7 @@
   "license": "AGPL-3.0-or-later",
   "licenseUrl": "https://www.gnu.org/licenses/agpl-3.0.html",
   "localLicense": "LICENSE",
-  "source": "https://github.com/ArchivalEra/Einfacht-Paper-Kit/tree/v0.1.0",
+  "source": "https://github.com/ArchivalEra/Einfacht-Paper-Kit/tree/058b6ab7584c8a9c40e3475d6bd8fdf8b80fcb13ea2aa517bb98d9de7c8ff7bb",
   "components": {
     "einfacht-paper-kit-docs-and-schemas": {
       "name": "einfacht-paper-kit-docs-and-schemas",
