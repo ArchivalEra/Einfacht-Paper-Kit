@@ -44,7 +44,7 @@ What `demo_rot.py` triggers:
 
 | Path | Role |
 |---|---|
-| `tools/` | `assembly.py` (strict extraction, token substitution, table assembly, cross-platform `SHA256SUMS`), `workspace.py`, `new_paper.py`, and `openxml_tool/` (.NET OpenXML fixer/validator). |
+| `tools/` | `assembly.py`, `workspace.py`, `new_paper.py`, `check-license-l2.py` (offline SPDX/OSADL/ORT L1–L8 validator from [Static-Contract](https://github.com/ArchivalEra/Static-Contract)), and `openxml_tool/`. |
 | `reflect-local/` | Generic `check_*.py` gates (lineage, raw hashes, caption sequence, PDF layout, typography, leak hygiene, workspace structure, doc paths), `hook.py`, and example JSON configs. |
 | `examples/minimal_paper/` | Self-contained synthetic sensor-calibration demo (`run_pipeline.py`, `demo_rot.py`, JSON schemas). |
 | `.github/workflows/ci.yml` | Automated matrix across `ubuntu-latest`, `windows-latest`, and `macos-latest`. |
@@ -57,8 +57,8 @@ Install upstream [Einfacht](https://github.com/ArchivalEra/Einfacht) (`zreflect/
 ## Licensing
 
 - **Framework code** (`reflect-local/`, `tools/`, `.github/`, `examples/*/scripts/`, `examples/*/demo_rot.py`): **[GNU AGPL-3.0-or-later](LICENSE)** (unmodified OSI text). Running this code as a network service carries source-disclosure obligations under §13.
-- **Documentation & schema examples** (`*.md`, `*.json`, `*.toml`, synthetic data): **CC-BY-4.0**.
-- Machine-readable mappings: [REUSE.toml](REUSE.toml).
+- **Documentation & schema examples** (`*.md`, `*.json`, synthetic data): **CC-BY-4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)).
+- **License contract (L1–L8, fail-closed)**: [licenses.json](licenses.json), verified offline by `python3 tools/check-license-l2.py --base .`.
 
 ## Stance
 

@@ -45,10 +45,12 @@ jobs:
         run: choco install libreoffice-fresh --no-progress -y
       - name: Ruff lint
         run: ruff check reflect-local tools examples
-      - name: Standalone tool selftests
+      - name: Standalone tool selftests & license contract (L1-L8)
         run: |
           python tools/new_paper.py --selftest
           python tools/assembly.py --selftest
+          python tools/check-license-l2.py --selftest
+          python tools/check-license-l2.py --base .
       - name: Clone upstream Einfacht (MPL-2.0)
         run: git clone --depth 1 https://github.com/ArchivalEra/Einfacht.git ../Einfacht
       - name: Gate selftests (11/11)

@@ -44,7 +44,7 @@ python3 examples/minimal_paper/demo_rot.py --zreflect /path/to/Einfacht/zreflect
 
 | 路径 | 职责 |
 |---|---|
-| `tools/` | `assembly.py`（强正则抽取、模板替换、表宽/引用校验拼装、跨平台 `SHA256SUMS`）、`workspace.py`、`new_paper.py` 及 `openxml_tool/`（.NET OpenXML 修复与校验器）。 |
+| `tools/` | `assembly.py`、`workspace.py`、`new_paper.py`、`check-license-l2.py`（来自 [Static-Contract](https://github.com/ArchivalEra/Static-Contract) 的离线 SPDX/OSADL/ORT L1–L8 校验器）及 `openxml_tool/`。 |
 | `reflect-local/` | 通用 `check_*.py` 门禁（溯源、原件哈希、题注连续性、PDF 版式、正文排版、防泄漏、目录架构、文档路径）、`hook.py` 及 JSON 配置模板。 |
 | `examples/minimal_paper/` | 完全合成的传感器校准演示（`run_pipeline.py`、`demo_rot.py`、配置 schema）。 |
 | `.github/workflows/ci.yml` | 覆盖 `ubuntu-latest`、`windows-latest`、`macos-latest` 的自动化 CI 矩阵。 |
@@ -57,8 +57,8 @@ python3 examples/minimal_paper/demo_rot.py --zreflect /path/to/Einfacht/zreflect
 ## 许可
 
 - **框架代码**（`reflect-local/`、`tools/`、`.github/`、`examples/*/scripts/`、`examples/*/demo_rot.py`）：**[GNU AGPL-3.0-or-later](LICENSE)**（未经修改的 OSI 协议原文）。作为网络服务运行时，须按 §13 履行修改源码披露义务。
-- **文档与配置示例**（`*.md`、`*.json`、`*.toml`、合成示例数据）：**CC-BY-4.0**。
-- 机器可读映射见 [REUSE.toml](REUSE.toml)。
+- **文档与配置示例**（`*.md`、`*.json`、合成示例数据）：**CC-BY-4.0**（[`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)）。
+- **许可契约（L1–L8，fail-closed）**：[licenses.json](licenses.json)，由 `python3 tools/check-license-l2.py --base .` 离线核验。
 
 ## 立场
 

@@ -39,7 +39,7 @@ ROOT_FILES = frozenset(
         "ANCHORS.json",
         "knobs.json",
         "invariants.json",
-        "REUSE.toml",
+        "licenses.json",
         "ruff.toml",
     }
 )

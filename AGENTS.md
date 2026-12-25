@@ -16,7 +16,7 @@ Framework-only repository for reproducible academic paper pipelines and self-pro
 1. **Framework only**: Never commit real papers, drafts, copyrighted sources (`raw/`), institutional logos, or local paths (`/home/`, `/mnt/hdd/`).
 2. **No single-paper coupling**: Never hardcode paper slugs, headers, blacklists, or paths in `tools/` or `reflect-local/check_*.py`; read from `paper_rules.json` or env vars (`PAPER_RELEASE_ROOT`, `SCI_PAPER`).
 3. **No hardcoded metrics**: Every derived number in generated prose or tables must flow through `tools/assembly.py` (`require_match` -> `render_fact_template` / `assemble_table` -> `tables_assembled.json`).
-4. **Pure licenses**: Code is unmodified GNU `AGPL-3.0-or-later` (`LICENSE`); docs and JSON schemas are `CC-BY-4.0` (`REUSE.toml`). The **No Claude** badge is stance only — never modify `LICENSE`.
+4. **Pure licenses**: Code is unmodified GNU `AGPL-3.0-or-later` (`LICENSE`); docs and JSON schemas are `CC-BY-4.0`; `licenses.json` (`schema: "l2.1"`) is verified offline by `python3 tools/check-license-l2.py --base .`. The `declauded` badge is stance only — never modify `LICENSE`.
 5. **No vendored upstream suites**: Never commit a pinned copy of `zreflect/` into this repository.
 
 ## Verify Changes
