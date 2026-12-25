@@ -133,7 +133,11 @@ def _check_front_pages(pages_lines: list[list[str]]) -> list[str]:
 def _join_toc_lines(lines: list[str]) -> list[str]:
     merged: list[str] = []
     for ln in lines:
-        if merged and re.match(r"^[.…·]{2,}\s*(?:[IVXLCDM]+|\d+)\s*$", ln):
+        if (
+            merged
+            and "".join(merged[-1].split()) != "目录"
+            and not RE_TOC_ENTRY.match(merged[-1])
+        ):
             merged[-1] = merged[-1] + ln
         else:
             merged.append(ln)
@@ -194,7 +198,7 @@ def check_no_orphan_pages(doc: pymupdf.Document) -> list[str]:
 
 def check_no_split_refs(doc: pymupdf.Document) -> list[str]:
     pages_lines = _all_pages_lines(doc)
-    ref_start = _find_page_index(pages_lines, lambda ln: ln == "参考文献")
+    ref_start = _find_page_index(pages_lines, lambda ln: "".join(ln.split()) == "参考文献")
     if ref_start is None:
         return ["missing '参考文献' heading page"]
     appa_idx = _find_page_index(

@@ -13,13 +13,13 @@ Framework-only reproducible academic paper pipeline and verification gates. **No
 Every reported number flows through one deterministic chain. Formatting checks alone cannot detect stale hardcoded numbers; this chain blocks drift at the source, extraction, assembly, and artifact stages.
 
 ```mermaid
-flowchart LR
-  A["raw source + CSV"] --> B["compute.py<br/>derived log"]
-  B --> C["export_metrics.py<br/>require_match -> metrics.json"]
-  C --> D["tools/assembly.py<br/>[[key|filter]] + assemble_table"]
-  D --> E["tables_assembled.json<br/>DOCX + LibreOffice PDF"]
+flowchart TD
+  A["raw source + CSV"] --> B["compute.py — derived log"]
+  B --> C["export_metrics.py — require_match -> metrics.json"]
+  C --> D["tools/assembly.py — [[key|filter]] + assemble_table"]
+  D --> E["tables_assembled.json + DOCX + LibreOffice PDF"]
   E --> F["reflect-local/check_*.py"]
-  F --> G["SHA256SUMS + tar.gz<br/>clean unpack check"]
+  F --> G["SHA256SUMS + tar.gz (clean unpack check)"]
 ```
 
 ## Run the Synthetic Demo

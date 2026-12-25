@@ -13,13 +13,13 @@
 全文每个报告数值都经过同一条确定性血缘链。单靠排版检查无法拦住手写死的过期数字；本链路在源文件、抽取、拼装与归档每一段拦停漂移。
 
 ```mermaid
-flowchart LR
-  A["源文件 + CSV"] --> B["compute.py<br/>派生日志"]
-  B --> C["export_metrics.py<br/>require_match -> metrics.json"]
-  C --> D["tools/assembly.py<br/>[[key|filter]] + assemble_table"]
-  D --> E["tables_assembled.json<br/>DOCX + LibreOffice PDF"]
+flowchart TD
+  A["源文件 + CSV"] --> B["compute.py — 派生日志"]
+  B --> C["export_metrics.py — require_match -> metrics.json"]
+  C --> D["tools/assembly.py — [[key|filter]] + assemble_table"]
+  D --> E["tables_assembled.json + DOCX + LibreOffice PDF"]
   E --> F["reflect-local/check_*.py"]
-  F --> G["SHA256SUMS + tar.gz<br/>干净解压校验"]
+  F --> G["SHA256SUMS + tar.gz（干净解压校验）"]
 ```
 
 ## 运行合成示例
