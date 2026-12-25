@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "note": "Copy to reflect-local/provenance_fixture.json and replace with your own claims.",
+  "note": "Copy to reflect-local/provenance_fixture.json and replace with your own claims (exact schema used by check_provenance_fixture.py).",
   "claims": [
     {
-      "id": "demo_metric_mean",
-      "fact_key": "demo_mean",
-      "log_file": "data/demo_metrics.txt",
-      "log_regex": "mean=([0-9.]+)",
-      "docx_tokens": ["42.50"],
-      "description": "Synthetic example tracing a computed mean from log -> FACTS.json -> DOCX."
+      "id": "demo_mean_reading",
+      "section": "Ch1",
+      "source_script": "scripts/compute.py",
+      "source_log": "data/demo_metrics.txt",
+      "log_regex": "^mean_reading=([0-9.]+)$",
+      "facts_key": "mean_reading",
+      "doc_substrs": ["42.50"]
     }
   ]
 }

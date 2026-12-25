@@ -6,29 +6,55 @@ on:
   pull_request:
 
 jobs:
-  lint-and-selftest:
-    runs-on: ubuntu-latest
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install ruff
-        run: pip install ruff
-      - name: Ruff lint
-        run: ruff check reflect-local tools
-      - name: Standalone tool selftest
-        run: python3 tools/new_paper.py --selftest
-      - name: Verify Einfacht gate selftests (with upstream zreflect)
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip ruff python-docx pymupdf pillow
+      - name: Install LibreOffice (Linux)
+        if: runner.os == 'Linux'
         run: |
-          git clone --depth 1 https://github.com/ArchivalEra/Einfacht.git /tmp/Einfacht
-          ln -s /tmp/Einfacht/zreflect ./zreflect
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-cjk
+      - name: Install LibreOffice (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --cask libreoffice
+      - name: Install LibreOffice (Windows)
+        if: runner.os == 'Windows'
+        run: choco install libreoffice-fresh --no-progress -y
+      - name: Ruff lint
+        run: ruff check reflect-local tools examples
+      - name: Standalone tool selftests
+        run: |
+          python tools/new_paper.py --selftest
+          python tools/assembly.py --selftest
+      - name: Clone upstream Einfacht (MPL-2.0)
+        run: git clone --depth 1 https://github.com/ArchivalEra/Einfacht.git ../Einfacht
+      - name: Gate selftests (11/11)
+        shell: bash
+        run: |
+          set -e
           mkdir -p papers/2027-minimal-demo
           cp examples/minimal_paper/registry.json papers/registry.json
           cp examples/minimal_paper/paper.json papers/2027-minimal-demo/paper.json
           cp knobs.example.json knobs.json
           cp reflect-local/paper_rules.example.json reflect-local/paper_rules.json
+          cp -r ../Einfacht/zreflect ./zreflect
           for g in reflect-local/check_*.py; do
             echo "=== $g --selftest ==="
-            python3 "$g" --selftest
+            python "$g" --selftest
           done
+      - name: End-to-end synthetic pipeline (raw -> compute -> export -> assembly -> DOCX/PDF -> gates -> archive)
+        run: python examples/minimal_paper/scripts/run_pipeline.py --zreflect ../Einfacht/zreflect
+      - name: Anti-rot blast test (3 conclusion-rot scenarios caught)
+        run: python examples/minimal_paper/demo_rot.py --zreflect ../Einfacht/zreflect
