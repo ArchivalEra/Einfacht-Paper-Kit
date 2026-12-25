@@ -74,12 +74,35 @@ def _render_sample_chart(csv_path: Path, out_png: Path) -> None:
     img.save(out_png, dpi=(300, 300))
 
 
+def _cjk_font() -> str:
+    if sys.platform == "win32":
+        return "Microsoft YaHei"
+    if sys.platform == "darwin":
+        return "PingFang SC"
+    return "WenQuanYi Zen Hei"
+
+
+def _apply_style_fonts(style: Any) -> None:
+    latin = "Arial" if sys.platform == "win32" else ("Helvetica" if sys.platform == "darwin" else "Liberation Sans")
+    cjk = _cjk_font()
+    rpr = style.element.get_or_add_rPr()
+    old = rpr.find(qn("w:rFonts"))
+    if old is not None:
+        rpr.remove(old)
+    rpr.append(
+        parse_xml(
+            f'<w:rFonts {nsdecls("w")} w:ascii="{latin}" w:hAnsi="{latin}" w:eastAsia="{cjk}" w:cs="{cjk}"/>'
+        )
+    )
+
+
 def _ensure_para_style(doc: Document, name: str, *, autospace_zero: bool = False) -> None:
     if name in doc.styles:
         st = doc.styles[name]
     else:
         st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
     st.font.size = Pt(10.5)
+    _apply_style_fonts(st)
     ppr = st.element.get_or_add_pPr()
     if autospace_zero:
         for tag in ("autoSpaceDE", "autoSpaceDN"):
@@ -165,6 +188,7 @@ def build_docx(paper_dir: Path, header_text: str = HEADER_TEXT) -> Path:
     _render_sample_chart(data_dir / "samples.csv", chart_png)
 
     doc = Document()
+    _apply_style_fonts(doc.styles["Normal"])
     _ensure_para_style(doc, BODY_STYLE, autospace_zero=True)
     _ensure_para_style(doc, ABS_STYLE, autospace_zero=True)
     _ensure_para_style(doc, CAP_STYLE)
