@@ -1,0 +1,32 @@
+[
+  {
+    "id": "caption_sequence_and_refs",
+    "text": "Figure, table, and equation numbers remain contiguous per chapter with zero duplicates, zero dangling references, and every figure/table cited in body prose (excluding figure/table notes).",
+    "cmd": "python3 reflect-local/check_caption_sequence.py"
+  },
+  {
+    "id": "pdf_layout_and_front_matter",
+    "text": "Built PDF preserves unnumbered cover, Roman front matter (Abstract = I), Arabic body start = 1, single-page references without splitting, and zero orphan pages or low-DPI images.",
+    "cmd": "python3 reflect-local/check_layout_pdf.py"
+  },
+  {
+    "id": "body_typography",
+    "text": "Body prose contains no forbidden bold runs, no stray symbol spaces, no inline OMML outside display equations, and only wp:inline images.",
+    "cmd": "python3 reflect-local/check_body_typography.py"
+  },
+  {
+    "id": "no_internal_leaks",
+    "text": "Reader-facing DOCX content contains no leaked iteration tags, solver debug labels, local filesystem paths, or placeholder tokens.",
+    "cmd": "python3 reflect-local/check_taklamakan.py"
+  },
+  {
+    "id": "provenance_chain",
+    "text": "Every declared claim in provenance_fixture.json traces script -> metric log -> formula -> FACTS.json -> DOCX.",
+    "cmd": "python3 reflect-local/check_provenance_fixture.py"
+  },
+  {
+    "id": "single_origin_release",
+    "text": "The sole build origin matches the published release mirror with zero duplicate trees or stale artifacts.",
+    "cmd": "python3 reflect-local/check_single_origin.py"
+  }
+]

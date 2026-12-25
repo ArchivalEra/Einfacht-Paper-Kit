@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ruff
+        run: pip install ruff
+      - name: Ruff lint
+        run: ruff check reflect-local tools
+      - name: Standalone tool selftest
+        run: python3 tools/new_paper.py --selftest
+      - name: Verify Einfacht gate selftests (with upstream zreflect)
+        run: |
+          git clone --depth 1 https://github.com/ArchivalEra/Einfacht.git /tmp/Einfacht
+          ln -s /tmp/Einfacht/zreflect ./zreflect
+          mkdir -p papers/2027-minimal-demo
+          cp examples/minimal_paper/registry.json papers/registry.json
+          cp examples/minimal_paper/paper.json papers/2027-minimal-demo/paper.json
+          cp knobs.example.json knobs.json
+          cp reflect-local/paper_rules.example.json reflect-local/paper_rules.json
+          for g in reflect-local/check_*.py; do
+            echo "=== $g --selftest ==="
+            python3 "$g" --selftest
+          done

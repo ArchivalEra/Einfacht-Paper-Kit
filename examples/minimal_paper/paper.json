@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "slug": "2027-minimal-demo",
+  "stem": "minimal_demo_paper",
+  "title": "Minimal Reproducible Demo Paper",
+  "course": "DemoCourse",
+  "study_root": "release_mirror/DemoCourse",
+  "template": "default",
+  "status": "draft",
+  "archive_path": "dist/paper_repro_archive.tar.gz",
+  "archive_excludes": ["README_REPRO.md", "raw", "dist", "audit_renders"],
+  "octave_scripts": [],
+  "deliverables": ["minimal_demo_paper.docx", "minimal_demo_paper.pdf"],
+  "raw_dir": "raw",
+  "data_dir": "data",
+  "figures_dir": "figures",
+  "scripts_dir": "scripts"
+}

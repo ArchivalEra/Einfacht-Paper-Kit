@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "note": "Copy to reflect-local/provenance_fixture.json and replace with your own claims.",
+  "claims": [
+    {
+      "id": "demo_metric_mean",
+      "fact_key": "demo_mean",
+      "log_file": "data/demo_metrics.txt",
+      "log_regex": "mean=([0-9.]+)",
+      "docx_tokens": ["42.50"],
+      "description": "Synthetic example tracing a computed mean from log -> FACTS.json -> DOCX."
+    }
+  ]
+}

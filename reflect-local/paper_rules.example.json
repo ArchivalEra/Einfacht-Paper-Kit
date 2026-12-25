@@ -1,0 +1,20 @@
+{
+  "stem": "example_paper",
+  "header_text": "Example Institution Technical Report",
+  "release_root": "",
+  "ref_heading": "References",
+  "appendix_prefix": "Appendix A",
+  "zh_abs_prefix": "本文研究",
+  "en_abs_prefix": "This report",
+  "blacklist": [
+    "TBD",
+    "TODO",
+    "placeholder"
+  ],
+  "tools_forbidden_terms": [
+    "example-private-slug"
+  ],
+  "sub_marker_re": "~[A-Za-z0-9ρλΔσθ]+~",
+  "cite_sep_re": "[,，]",
+  "cite_range_re": "(\\d+)\\s*[–\\-—]\\s*(\\d+)"
+}

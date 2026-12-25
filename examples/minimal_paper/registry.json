@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "active_default": "2027-minimal-demo",
+  "shared_raw_dir": "shared_raw",
+  "shared_raw_manifest": "shared_raw/manifest.json",
+  "tools_dir": "tools",
+  "papers": {
+    "2027-minimal-demo": {
+      "slug": "2027-minimal-demo",
+      "dir": "papers/2027-minimal-demo",
+      "title": "Minimal Reproducible Demo Paper",
+      "course": "DemoCourse",
+      "study_root": "release_mirror/DemoCourse",
+      "template": "default",
+      "status": "draft",
+      "manifest": "papers/2027-minimal-demo/paper.json"
+    }
+  }
+}

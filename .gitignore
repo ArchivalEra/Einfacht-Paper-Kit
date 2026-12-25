@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.venv/
+tools/openxml_tool/bin/
+tools/openxml_tool/obj/
+papers/
+shared_raw/
+FACTS.json
+ANCHORS.json
+STATE.md
+HISTORY.md
+secrets.json
+*.docx
+*.pdf
+*.tar.gz
