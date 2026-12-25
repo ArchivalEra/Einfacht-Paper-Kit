@@ -130,9 +130,19 @@ def _check_front_pages(pages_lines: list[list[str]]) -> list[str]:
     return issues
 
 
+def _join_toc_lines(lines: list[str]) -> list[str]:
+    merged: list[str] = []
+    for ln in lines:
+        if merged and re.match(r"^[.…·]{2,}\s*(?:[IVXLCDM]+|\d+)\s*$", ln):
+            merged[-1] = merged[-1] + ln
+        else:
+            merged.append(ln)
+    return merged
+
+
 def _check_toc_entries(toc_lines: list[str]) -> list[str]:
     toc_map: dict[str, str] = {}
-    for ln in _strip_header_footer(toc_lines):
+    for ln in _join_toc_lines(_strip_header_footer(toc_lines)):
         m = RE_TOC_ENTRY.match(ln)
         if m:
             toc_map["".join(m.group(1).split())] = m.group(2)
@@ -143,7 +153,7 @@ def _check_toc_entries(toc_lines: list[str]) -> list[str]:
     ]
     ch1_pg = next((v for k, v in toc_map.items() if k.startswith("第1章")), None)
     if ch1_pg != "1":
-        issues.append(f"p4 TOC '第1章*': expected '1', got {ch1_pg!r}")
+        issues.append(f"p4 TOC '第1章*': expected '1', got {ch1_pg!r} (parsed={toc_map!r})")
     return issues
 
 

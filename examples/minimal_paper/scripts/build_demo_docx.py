@@ -213,12 +213,12 @@ def build_docx(paper_dir: Path, header_text: str = HEADER_TEXT) -> Path:
     doc.add_page_break()
     doc.add_paragraph(TOC_TITLE)
     for line in (
-        f"{ABS_TITLE}............I",
-        "Abstract............II",
-        f"{TOC_TITLE}............III",
-        f"{CH1_TITLE}............1",
-        f"{REF_TITLE}............2",
-        f"{APP_TITLE}............3",
+        f"{ABS_TITLE}......I",
+        "Abstract......II",
+        f"{TOC_TITLE}......III",
+        f"{CH1_TITLE}......1",
+        f"{REF_TITLE}......2",
+        f"{APP_TITLE}......3",
     ):
         doc.add_paragraph(line)
 

@@ -208,6 +208,14 @@ def _run_gates(ws: Path, *, skip_pdf: bool = False) -> None:
         )
         print(f"GATE {g}: rc={proc.returncode} {proc.stdout.strip()}{proc.stderr.strip()}")
         if proc.returncode != 0:
+            if g == "check_layout_pdf.py":
+                import pymupdf
+
+                pdf_path = ws / "papers" / "2027-minimal-demo" / "minimal_demo_paper.pdf"
+                if pdf_path.is_file():
+                    with pymupdf.open(str(pdf_path)) as doc:
+                        if len(doc) >= 4:
+                            print(f"DEBUG p4 text: {doc[3].get_text('text')!r}")
             raise RuntimeError(f"Gate failed: {g}\n{proc.stdout}\n{proc.stderr}")
 
 
